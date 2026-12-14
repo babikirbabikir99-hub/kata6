@@ -55,6 +55,8 @@ el programa comunica el error y la inicialización queda como un paso explícito
 
 - **Día 1.** Implementé la consulta del catálogo con SQLite y con memoria
   mediante un puerto común.
+- **Día 2.** Ordené el catálogo por título. Comprobé que SQLite y memoria
+  muestran El jardín, La torre y Órbitas en el mismo orden.
 
 ## Vídeo explicativo
 

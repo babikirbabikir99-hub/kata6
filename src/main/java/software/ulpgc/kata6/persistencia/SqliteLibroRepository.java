@@ -11,8 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class SqliteLibroRepository implements LibroRepository {
-    private static final String CONSULTA = "SELECT id, titulo, anio FROM libros ORDER BY id";
-    private final Path archivo;
+    private static final String CONSULTA =
+            "SELECT id, titulo, anio FROM libros ORDER BY titulo, id";    private final Path archivo;
 
     public SqliteLibroRepository(Path archivo) {
         this.archivo = archivo;
