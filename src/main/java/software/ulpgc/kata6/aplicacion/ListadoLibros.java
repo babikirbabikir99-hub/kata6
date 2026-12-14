@@ -11,7 +11,7 @@ public final class ListadoLibros {
         this.repositorio = repositorio;
     }
 
-    public List<Libro> ejecutar() {
-        return repositorio.listar();
+    public List<Libro> ejecutar(Integer desde) {
+        return repositorio.listar(desde);
     }
 }

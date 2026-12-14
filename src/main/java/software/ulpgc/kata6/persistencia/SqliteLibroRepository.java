@@ -12,26 +12,37 @@ import java.util.List;
 
 public final class SqliteLibroRepository implements LibroRepository {
     private static final String CONSULTA =
-            "SELECT id, titulo, anio FROM libros ORDER BY titulo, id";    private final Path archivo;
+            "SELECT id, titulo, anio FROM libros ORDER BY titulo, id";
+    private static final String CONSULTA_DESDE =
+            "SELECT id, titulo, anio FROM libros WHERE anio >= ? ORDER BY titulo, id";
+
+    private final Path archivo;
 
     public SqliteLibroRepository(Path archivo) {
         this.archivo = archivo;
     }
 
     @Override
-    public List<Libro> listar() {
+    public List<Libro> listar(Integer desde) {
         String url = "jdbc:sqlite:" + archivo.toUri().toASCIIString() + "?mode=ro";
+        String sql = desde == null ? CONSULTA : CONSULTA_DESDE;
+
         try (var conexion = DriverManager.getConnection(url);
-             var consulta = conexion.prepareStatement(CONSULTA);
-             var filas = consulta.executeQuery()) {
-            List<Libro> libros = new ArrayList<>();
-            while (filas.next()) {
-                libros.add(new Libro(
-                        filas.getInt("id"),
-                        filas.getString("titulo"),
-                        filas.getInt("anio")));
+             var consulta = conexion.prepareStatement(sql)) {
+            if (desde != null) {
+                consulta.setInt(1, desde);
             }
-            return List.copyOf(libros);
+
+            try (var filas = consulta.executeQuery()) {
+                List<Libro> libros = new ArrayList<>();
+                while (filas.next()) {
+                    libros.add(new Libro(
+                            filas.getInt("id"),
+                            filas.getString("titulo"),
+                            filas.getInt("anio")));
+                }
+                return List.copyOf(libros);
+            }
         } catch (SQLException error) {
             throw new AccesoCatalogoException(
                     "No se pudo leer la base SQLite " + archivo + ".", error);

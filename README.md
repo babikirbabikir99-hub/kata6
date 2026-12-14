@@ -18,6 +18,9 @@ En **Edit Configurations → Main → Program arguments** usa:
 | `--inicializar` | Crea `catalogo.db` con `src/main/resources/catalogo.sql`. |
 | Campo vacío | Consulta el catálogo desde SQLite. |
 | `--memoria` | Consulta los mismos datos desde el adaptador en memoria. |
+| `--desde 2020` | Consulta SQLite y muestra los libros publicados desde 2020. |
+| `--memoria --desde 2020` | Aplica el mismo filtro al catálogo en memoria. |
+| `--desde abc` | Muestra un mensaje de error y termina con código `2`. |
 
 ## Clases principales
 
@@ -57,6 +60,9 @@ el programa comunica el error y la inicialización queda como un paso explícito
   mediante un puerto común.
 - **Día 2.** Ordené el catálogo por título. Comprobé que SQLite y memoria
   muestran El jardín, La torre y Órbitas en el mismo orden.
+- **Día 3.** Añadí `--desde` para filtrar los libros por año de publicación
+  con SQLite y con memoria. Comprobé que `--desde 2020` devuelve dos libros
+  y que un año inválido termina con código `2`.
 
 ## Vídeo explicativo
 

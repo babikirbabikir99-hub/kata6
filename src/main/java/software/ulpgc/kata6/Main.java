@@ -33,13 +33,34 @@ public final class Main {
     }
 
     private static void ejecutar(String[] args) throws IOException, SQLException {
-        if (args.length > 1) {
-            System.err.println("Uso: Main [--inicializar | --memoria | ruta.db]");
-            System.exit(2);
-            return;
+        String opcion = "";
+        int indice = 0;
+
+        if (args.length > 0 && !args[0].equals("--desde")) {
+            opcion = args[0];
+            indice++;
         }
 
-        String opcion = args.length == 0 ? "" : args[0];
+        Integer desde = null;
+        if (indice < args.length) {
+            if (!args[indice].equals("--desde")
+                    || args.length - indice != 2
+                    || opcion.equals("--inicializar")) {
+                System.err.println(
+                        "Uso: Main --inicializar | Main [--memoria | ruta.db] [--desde AÑO]");
+                System.exit(2);
+                return;
+            }
+
+            try {
+                desde = Integer.parseInt(args[indice + 1]);
+            } catch (NumberFormatException error) {
+                System.err.println("El año debe ser un número entero.");
+                System.exit(2);
+                return;
+            }
+        }
+
         if (opcion.equals("--inicializar")) {
             new InicializarBase().crear(BASE);
             System.out.println("Base preparada en " + BASE);
@@ -52,7 +73,7 @@ public final class Main {
             default -> new SqliteLibroRepository(Path.of(opcion));
         };
 
-        var libros = new ListadoLibros(repositorio).ejecutar();
+        var libros = new ListadoLibros(repositorio).ejecutar(desde);
         for (Libro libro : libros) {
             System.out.printf("%d. %s (%d)%n", libro.id(), libro.titulo(), libro.anio());
         }
